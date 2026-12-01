@@ -27,6 +27,7 @@ texture_repeat = 1
 unique_name_in_owner = true
 position = Vector2(256, 248)
 script = ExtResource("3_sy4wj")
+level_uid = "uid://dgstc0a5b01to"
 is_active = true
 up = NodePath("../Level3")
 down = NodePath(".")
