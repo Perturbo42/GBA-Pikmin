@@ -9,6 +9,7 @@
 [node name="Overworld" type="Node2D" unique_id=612027558]
 texture_filter = 1
 texture_repeat = 1
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_1dltl")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=543503351]

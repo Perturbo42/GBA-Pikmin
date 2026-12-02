@@ -47,7 +47,6 @@ y_sort_enabled = true
 [node name="CameraRig" type="Node2D" parent="World" unique_id=230741534]
 
 [node name="Camera2D" parent="World/CameraRig" unique_id=436421858 instance=ExtResource("4_qa0c3")]
-scale = Vector2(0.5, 0.5)
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1495053792]
 process_mode = 1
