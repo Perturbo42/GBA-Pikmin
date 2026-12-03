@@ -4,6 +4,7 @@ const OLIMAR_SCENE_UID: String = "uid://c250jyb5pv22s"
 @export var LEVEL_1: PackedScene
 
 var player: Olimar = null
+var last_level: int = 1
 var current_level : BaseLevel = null
 var overworld_level: Overworld = null
 
@@ -22,7 +23,8 @@ var overworld_level: Overworld = null
 @onready var transition_layer: CanvasLayer = $TransitionLayer
 
 func _ready() -> void:
-	load_overworld()
+	day_handler.end_day.connect(load_overworld)
+	load_overworld(current_level)
 
 func init_player():
 	var player_scene: PackedScene = ResourceLoader.load(OLIMAR_SCENE_UID) as PackedScene
@@ -77,21 +79,33 @@ func deferred_load_level(level: PackedScene):
 func handler_register(level: BaseLevel):
 	onion_handler.register_level(level)
 	WaypointHandler.register_level(level)
-	day_handler.start_level()
+	day_handler.start_level(level)
 
-func load_overworld():
-	deferred_load_overworld.call_deferred()
+func load_overworld(level: BaseLevel):
+	deferred_load_overworld.call_deferred(level)
 
-func deferred_load_overworld():
-	if is_instance_valid(current_level):
-		current_level.queue_free()
-		current_level = null
+func deferred_load_overworld(level: BaseLevel):
+	if !is_instance_valid(level):
+		last_level = 1
+	else:
+		if level is Level1:
+			last_level = 1
+	
+	handle_removes()
 	await get_tree().process_frame
 	
 	var overworld_scene: PackedScene = ResourceLoader.load(OVERWORLD_SCENE_UID) as PackedScene
 	overworld_level = overworld_scene.instantiate()
 	overworld_level.level_picked.connect(load_level)
 	level_root.add_child(overworld_level)
-	overworld_level.load_overworld()
+	overworld_level.load_overworld(last_level)
 	
 	await get_tree().process_frame
+
+func handle_removes():
+	if is_instance_valid(current_level):
+		current_level.queue_free()
+		current_level = null
+	for child in entity_root.get_children().duplicate():
+		child.queue_free()
+	hud_layer.level_unloaded()

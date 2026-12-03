@@ -38,4 +38,5 @@ func level_loaded():
 	
 
 func level_unloaded():
-	in_level_root.visible = false
+	for child in in_level_root.get_children().duplicate():
+		child.queue_free()

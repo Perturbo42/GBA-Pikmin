@@ -1,11 +1,14 @@
 class_name DayHandler extends Node2D
+signal end_day(BaseLevel)
 const DAYTIME: float = 780.0
 
 var time: float = 0.0
 var timer_active: bool = false
+var curr_level: BaseLevel = null
 
-func start_level():
+func start_level(level: BaseLevel):
 	timer_active = true
+	curr_level = level
 
 func _process(delta: float) -> void:
 	if !timer_active:
@@ -15,7 +18,5 @@ func _process(delta: float) -> void:
 	
 	if time >= DAYTIME:
 		timer_active = false
-		end_day()
-
-func end_day():
-	pass
+		end_day.emit(curr_level)
+		time = 0

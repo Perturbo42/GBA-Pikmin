@@ -11,14 +11,20 @@ var level_arr: Array[OverworldLevelNode]
 var curr_node: OverworldLevelNode 
 var start_node: OverworldLevelNode
 
-func load_overworld():
+func load_overworld(level: int):
+	if !is_instance_valid(level):
+		start_node = level_1
+	else:
+		if level == 1:
+			start_node = level_1
+	curr_node = start_node
+	
 	level_arr = [level_1, level_2, level_3, level_4]
-	curr_node = level_1
-	for level in level_arr:
-		if level.is_active:
-			level.visible = true
+	for lvl in level_arr:
+		if lvl.is_active:
+			lvl.visible = true
 		else:
-			level.visible = false
+			lvl.visible = false
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -41,5 +47,4 @@ func _unhandled_input(event: InputEvent) -> void:
 				curr_node = curr_node.right
 		elif event.is_action_pressed("Space"):
 			if curr_node.is_active:
-				print("signal emit")
 				level_picked.emit(curr_node.level_uid)
