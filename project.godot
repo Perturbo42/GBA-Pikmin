@@ -21,6 +21,7 @@ Global="*uid://dq2cj30ol0a7t"
 GameState="*uid://ck01f6pg4r4pq"
 PikminRegistry="*uid://ci4e6hoojbkbp"
 WaypointHandler="*uid://btewb6sd07qhi"
+SaveManager="*uid://cqtixiilc1hot"
 
 [display]
 
@@ -34,9 +35,7 @@ window/stretch/scale_mode="integer"
 
 [global_group]
 
-Enemy=""
-Pikmin=""
-Olimar=""
+Persist=""
 
 [input]
 

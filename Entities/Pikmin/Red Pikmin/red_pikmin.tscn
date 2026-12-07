@@ -48,7 +48,7 @@ radius = 29.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_jw3sk"]
 radius = 29.0
 
-[node name="Red Pikmin" type="CharacterBody2D" unique_id=1562282753 node_paths=PackedStringArray("state_machine", "velocity_comp", "targetting_comp", "collider_box", "hurtbox", "whistle_detection") groups=["Pikmin"]]
+[node name="Red Pikmin" type="CharacterBody2D" unique_id=1562282753 node_paths=PackedStringArray("state_machine", "velocity_comp", "targetting_comp", "collider_box", "hurtbox", "whistle_detection")]
 collision_layer = 2
 collision_mask = 8
 motion_mode = 1
