@@ -88,10 +88,11 @@ func deferred_load_overworld(level: BaseLevel):
 	if !is_instance_valid(level):
 		last_level = 1
 	else:
+		handle_removes()
 		if level is Level1:
 			last_level = 1
 	
-	handle_removes()
+	
 	await get_tree().process_frame
 	
 	var overworld_scene: PackedScene = ResourceLoader.load(OVERWORLD_SCENE_UID) as PackedScene
@@ -103,9 +104,13 @@ func deferred_load_overworld(level: BaseLevel):
 	await get_tree().process_frame
 
 func handle_removes():
+	onion_handler.disconnect_current_level()
+	
+	for child in entity_root.get_children().duplicate():
+		child.queue_free()
+	
+	hud_layer.level_unloaded()
+	
 	if is_instance_valid(current_level):
 		current_level.queue_free()
 		current_level = null
-	for child in entity_root.get_children().duplicate():
-		child.queue_free()
-	hud_layer.level_unloaded()

@@ -36,4 +36,8 @@ func from_dict(data: Dictionary):
 	red_pikmin_count = data.get("red_pikmin_count", DEFAULTS["red_pikmin_count"])
 	yellow_pikmin_count = data.get("yellow_pikmin_count", DEFAULTS["yellow_pikmin_count"])
 	blue_pikmin_count = data.get("blue_pikmin_count", DEFAULTS["blue_pikmin_count"])
-	
+
+func update_pikmin_count(r: int, y: int, b: int):
+	red_pikmin_count = r
+	yellow_pikmin_count = y
+	blue_pikmin_count = b

@@ -69,8 +69,6 @@ func _load_json() -> bool:
 
 	# JSON doesn't distinguish int from float — dialogue_index comes back as float.
 	# We need to explicitly cast it back to int.
-	if data.has("dialogue_index"):
-		data["dialogue_index"] = int(data["dialogue_index"])
 
 	# If the save is from an older version, upgrade it before applying.
 	if data.get("save_version", 1) < CURRENT_SAVE_VERSION:
