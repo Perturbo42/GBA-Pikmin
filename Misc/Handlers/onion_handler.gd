@@ -17,6 +17,14 @@ func connect_onions(level: Node) -> void:
 		if not onion.menu_requested.is_connected(on_onion_menu_requested):
 			onion.menu_requested.connect(on_onion_menu_requested)
 			connected_onions.append(onion)
+		
+		if onion.onion_color == 0:
+			onion.pikmin_count = GameState.red_pikmin_count
+		elif onion.onion_color == 1:
+			onion.pikmin_count = GameState.yellow_pikmin_count
+		elif onion.onion_color == 2:
+			onion.pikmin_count = GameState.blue_pikmin_count
+
 
 func disconnect_current_level() -> void:
 	if is_instance_valid(current_level):

@@ -23,6 +23,7 @@ var overworld_level: Overworld = null
 @onready var transition_layer: CanvasLayer = $TransitionLayer
 
 func _ready() -> void:
+	SaveManager._load_json()
 	day_handler.end_day.connect(load_overworld)
 	load_overworld(current_level)
 
