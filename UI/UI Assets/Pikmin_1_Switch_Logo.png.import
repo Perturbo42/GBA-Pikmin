@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3f0jcivr1bje"
-path="res://.godot/imported/UIBox.png-3582e802f7a2519f6ad412898def553d.ctex"
+uid="uid://7v1xo137s0q1"
+path="res://.godot/imported/Pikmin_1_Switch_Logo.png-aaf8c7983fd36f5729de32bfa1cdcb97.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/HudLayer/Pikmin Number UI/UIBox.png"
-dest_files=["res://.godot/imported/UIBox.png-3582e802f7a2519f6ad412898def553d.ctex"]
+source_file="res://UI/UI Assets/Pikmin_1_Switch_Logo.png"
+dest_files=["res://.godot/imported/Pikmin_1_Switch_Logo.png-aaf8c7983fd36f5729de32bfa1cdcb97.ctex"]
 
 [params]
 

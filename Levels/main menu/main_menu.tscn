@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://xupg5skbht3g"]
+
+[ext_resource type="Texture2D" uid="uid://7v1xo137s0q1" path="res://UI/UI Assets/Pikmin_1_Switch_Logo.png" id="1_jff85"]
+[ext_resource type="Texture2D" uid="uid://3f0jcivr1bje" path="res://UI/UI Assets/UIBox.png" id="2_bvabu"]
+
+[node name="Main Menu" type="Control" unique_id=1537579401]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Title" type="BoxContainer" parent="." unique_id=261240949]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 92.0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Title" unique_id=1262953059]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 2
+
+[node name="TextureRect" type="TextureRect" parent="Title/MarginContainer" unique_id=1881416538]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+texture = ExtResource("1_jff85")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=279735162]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 168.0
+offset_top = 128.0
+offset_right = 312.0
+offset_bottom = 275.0
+grow_horizontal = 2
+
+[node name="New Game" type="BoxContainer" parent="Menu" unique_id=1072923940]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureButton" type="TextureButton" parent="Menu/New Game" unique_id=81982854]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("2_bvabu")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Menu/New Game/TextureButton" unique_id=1554607560]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 5.0
+offset_right = 94.0
+offset_bottom = 28.0
+scale = Vector2(1.5, 1.5)
+text = "New Game"
+
+[node name="Load Game" type="BoxContainer" parent="Menu" unique_id=1630866590]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureButton" type="TextureButton" parent="Menu/Load Game" unique_id=1450612741]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("2_bvabu")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Menu/Load Game/TextureButton" unique_id=1324923976]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 28.0
+scale = Vector2(1.5, 1.5)
+text = "Load Game"
+
+[node name="Load Game2" type="BoxContainer" parent="Menu" unique_id=555085690]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureButton" type="TextureButton" parent="Menu/Load Game2" unique_id=1611176850]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("2_bvabu")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Menu/Load Game2/TextureButton" unique_id=1097422319]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 4.0
+offset_right = 79.0
+offset_bottom = 27.0
+scale = Vector2(1.5, 1.5)
+text = "Exit"
