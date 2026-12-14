@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1tyvyyombby3"
-path="res://.godot/imported/Brilliant_Garden_texture.png-125fdcdfe30755b12cbe72f6a641bfd9.ctex"
+path="res://.godot/imported/Brilliant_Garden_texture.png-231f0e5a249f875e429e3048b76b046c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Misc/Main Game/Brilliant_Garden_texture.png"
-dest_files=["res://.godot/imported/Brilliant_Garden_texture.png-125fdcdfe30755b12cbe72f6a641bfd9.ctex"]
+source_file="res://Levels/main menu/Brilliant_Garden_texture.png"
+dest_files=["res://.godot/imported/Brilliant_Garden_texture.png-231f0e5a249f875e429e3048b76b046c.ctex"]
 
 [params]
 

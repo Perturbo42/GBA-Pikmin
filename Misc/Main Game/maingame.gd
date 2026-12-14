@@ -23,8 +23,14 @@ var overworld_level: Overworld = null
 @onready var transition_layer: CanvasLayer = $TransitionLayer
 
 func _ready() -> void:
-	SaveManager._load_json()
+	
+	hud_layer.start_game.connect(start_game)
 	day_handler.end_day.connect(load_overworld)
+	
+	##start_game()
+	hud_layer.load_main_menu()
+
+func start_game():
 	load_overworld(current_level)
 
 func init_player():

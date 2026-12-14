@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dqydcwwp7sld1" path="res://Levels/main menu/main_menu.gd" id="1_7ynku"]
 [ext_resource type="Texture2D" uid="uid://7v1xo137s0q1" path="res://UI/UI Assets/Pikmin_1_Switch_Logo.png" id="1_jff85"]
 [ext_resource type="Texture2D" uid="uid://3f0jcivr1bje" path="res://UI/UI Assets/UIBox.png" id="2_bvabu"]
-[ext_resource type="Texture2D" uid="uid://d1tyvyyombby3" path="res://Misc/Main Game/Brilliant_Garden_texture.png" id="2_scbqy"]
+[ext_resource type="Texture2D" uid="uid://d1tyvyyombby3" path="res://Levels/main menu/Brilliant_Garden_texture.png" id="2_scbqy"]
 
 [node name="Main Menu" type="Control" unique_id=1537579401]
 layout_mode = 3
