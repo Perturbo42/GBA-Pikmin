@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://7v1xo137s0q1" path="res://UI/UI Assets/Pikmin_1_Switch_Logo.png" id="1_jff85"]
 [ext_resource type="Texture2D" uid="uid://3f0jcivr1bje" path="res://UI/UI Assets/UIBox.png" id="2_bvabu"]
 [ext_resource type="Texture2D" uid="uid://d1tyvyyombby3" path="res://Levels/main menu/Brilliant_Garden_texture.png" id="2_scbqy"]
+[ext_resource type="Texture2D" uid="uid://cf5bky8uy82qw" path="res://UI/UI Assets/UIBox - Pressed.png" id="5_jpub6"]
 
 [node name="Main Menu" type="Control" unique_id=1537579401]
 layout_mode = 3
@@ -58,15 +59,17 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 texture_normal = ExtResource("2_bvabu")
+texture_pressed = ExtResource("5_jpub6")
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="Menu/New Game/NewButton" unique_id=1554607560]
+[node name="NewButtonLabel" type="Label" parent="Menu/New Game/NewButton" unique_id=1554607560]
 layout_mode = 0
-offset_left = 9.0
-offset_top = 5.0
-offset_right = 94.0
-offset_bottom = 28.0
+offset_left = 31.0
+offset_top = 11.0
+offset_right = 116.0
+offset_bottom = 34.0
 scale = Vector2(1.5, 1.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "New Game"
 
 [node name="Load Game" type="BoxContainer" parent="Menu" unique_id=1630866590]
@@ -77,16 +80,25 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 texture_normal = ExtResource("2_bvabu")
+texture_pressed = ExtResource("5_jpub6")
+texture_disabled = ExtResource("5_jpub6")
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="Menu/Load Game/LoadButton" unique_id=1324923976]
-layout_mode = 0
+[node name="LoadButtonLabel" type="Label" parent="Menu/Load Game/LoadButton" unique_id=1324923976]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14583333
+anchor_top = 0.10869565
+anchor_right = 0.14583333
+anchor_bottom = 0.10869565
 offset_left = 7.0
 offset_top = 5.0
 offset_right = 95.0
 offset_bottom = 28.0
 scale = Vector2(1.5, 1.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "Load Game"
+metadata/_edit_use_anchors_ = true
 
 [node name="Exit" type="BoxContainer" parent="Menu" unique_id=555085690]
 layout_mode = 2
@@ -96,15 +108,17 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 texture_normal = ExtResource("2_bvabu")
+texture_pressed = ExtResource("5_jpub6")
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="Menu/Exit/ExitButton" unique_id=1097422319]
+[node name="ExitLabel" type="Label" parent="Menu/Exit/ExitButton" unique_id=1097422319]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 4.0
-offset_right = 79.0
-offset_bottom = 27.0
+offset_left = 57.0
+offset_top = 11.0
+offset_right = 86.0
+offset_bottom = 34.0
 scale = Vector2(1.5, 1.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "Exit"
 
 [connection signal="pressed" from="Menu/New Game/NewButton" to="." method="_on_new_button_pressed"]
