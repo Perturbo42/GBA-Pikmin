@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dqqgwu88i7d8d" path="res://UI/Onion UI/onion_panel_red.tscn" id="6_gdp1h"]
 [ext_resource type="Script" uid="uid://cj0j185tv1gx6" path="res://UI/HudLayer/hud_layer.gd" id="6_jn2es"]
 [ext_resource type="Script" uid="uid://cij6g76ftr3ga" path="res://UI/PauseLayer/pause_root.gd" id="10_jn2es"]
+[ext_resource type="Script" uid="uid://bsbp5dbviosso" path="res://UI/TransitionLayer/transition_layer.gd" id="11_eucab"]
 
 [node name="Main Game" type="Node2D" unique_id=767795759]
 process_mode = 3
@@ -101,10 +102,27 @@ script = ExtResource("10_jn2es")
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=533424417]
 process_mode = 3
+layer = 100
+script = ExtResource("11_eucab")
 
 [node name="TransitionRoot" type="Control" parent="TransitionLayer" unique_id=403846511]
 unique_name_in_owner = true
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="TransitionLayer/TransitionRoot" unique_id=878060969]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true

@@ -1,0 +1,15 @@
+extends CanvasLayer
+const DURATION: float = 0.4
+@onready var color_rect: ColorRect = $TransitionRoot/ColorRect
+
+func fade_out(duration: float = DURATION) -> void:
+	# Fade to black
+	var tween := create_tween()
+	tween.tween_property(color_rect, "modulate:a", 1.0, duration)
+	await tween.finished
+
+func fade_in(duration:float = DURATION) -> void:
+	# Fade back in
+	var tween = create_tween()
+	tween.tween_property(color_rect, "modulate:a", 0.0, duration)
+	await tween.finished

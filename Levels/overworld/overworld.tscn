@@ -85,3 +85,4 @@ texture = ExtResource("3_f2eyb")
 [node name="Ship-Overworld" parent="." unique_id=720033129 instance=ExtResource("4_sy4wj")]
 unique_name_in_owner = true
 position = Vector2(256, 248)
+rotation = -1.5707964

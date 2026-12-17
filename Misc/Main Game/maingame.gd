@@ -53,6 +53,8 @@ func load_level(level_uid: String):
 	deferred_load_level.call_deferred(level)
 
 func deferred_load_level(level: PackedScene):
+	await transition_layer.fade_out()
+	
 	if is_instance_valid(current_level):
 		current_level.queue_free()
 		current_level = null
@@ -82,6 +84,8 @@ func deferred_load_level(level: PackedScene):
 	hud_layer.level_loaded()
 	
 	player.global_position = current_level.get_default_player_spawn()
+	
+	await transition_layer.fade_in()
 
 func handler_register(level: BaseLevel):
 	onion_handler.register_level(level)
@@ -92,6 +96,8 @@ func load_overworld(level: BaseLevel):
 	deferred_load_overworld.call_deferred(level)
 
 func deferred_load_overworld(level: BaseLevel):
+	await transition_layer.fade_out()
+	
 	if !is_instance_valid(level):
 		last_level = 1
 	else:
@@ -109,6 +115,8 @@ func deferred_load_overworld(level: BaseLevel):
 	overworld_level.load_overworld(last_level)
 	
 	await get_tree().process_frame
+	
+	await transition_layer.fade_in()
 
 func handle_removes():
 	onion_handler.disconnect_current_level()
