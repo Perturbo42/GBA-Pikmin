@@ -4,6 +4,9 @@ class_name Treasure extends CharacterBody2D
 @export var carry_comp: Carryable
 @export var carry_moving_comp: CarryableMoving
 
+@export_group("Internal Properties")
+@export var treasure_ID: int
+
 func _ready() -> void:
 	carry_comp.activate()
 

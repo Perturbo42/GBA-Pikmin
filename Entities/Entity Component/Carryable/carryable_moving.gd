@@ -17,6 +17,7 @@ func start_moving():
 	path = WaypointHandler.get_best_waypoint_path(obj.global_position, final_destination)
 	path_num = 0
 	destination = path[path_num]
+	print(destination)
 	speed = carry_area.calculate_speed() * SPD_MULT
 	is_moving = true
 

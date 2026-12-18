@@ -71,3 +71,9 @@ func return_position(pikmin: Pikmin) -> Vector2:
 func destroy_self():
 	PikminRegistry.remove_all_from_group(group)
 	obj.free_self()
+
+func return_obj_ID() -> int:
+	if obj is Treasure:
+		return obj.treasure_ID
+	else:
+		return -1

@@ -69,7 +69,10 @@ func get_best_waypoint_path(position: Vector2, destination: Waypoint) -> PackedV
 		if total_cost < lowest_cost:
 			lowest_cost = total_cost
 			best_path = path
+			print(waypoint)
+			print(best_path)
 	
+	print(best_path)
 	return best_path
 
 func build_astar() -> void:
