@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 
 var waypoint_list: Array[Waypoint] = []
 var astar := AStar2D.new()
@@ -32,19 +32,19 @@ func disconnect_current_level() -> void:
 	astar.clear()
 	current_level = null
 
-func get_nearest_waypoint(position: Vector2) -> Waypoint:
+func get_nearest_waypoint(pos: Vector2) -> Waypoint:
 	var closest: Waypoint = null
 	var closest_distance := INF
 	
 	for waypoint in waypoint_list:
-		var distance := position.distance_squared_to(waypoint.global_position)
+		var distance := pos.distance_squared_to(waypoint.global_position)
 		if distance < closest_distance:
 			closest_distance = distance
 			closest = waypoint
 	
 	return closest
 
-func get_best_waypoint_path(position: Vector2, destination: Waypoint) -> PackedVector2Array:
+func get_best_waypoint_path(pos: Vector2, destination: Waypoint) -> PackedVector2Array:
 	var best_path := PackedVector2Array()
 	var lowest_cost := INF
 	
@@ -53,6 +53,9 @@ func get_best_waypoint_path(position: Vector2, destination: Waypoint) -> PackedV
 		return best_path
 	
 	for waypoint in waypoint_list:
+		if !has_clear_path(pos, waypoint.global_position):
+			continue
+		
 		var start_id := waypoint_list.find(waypoint)
 		var path := astar.get_point_path(start_id, destination_id)
 		
@@ -64,13 +67,11 @@ func get_best_waypoint_path(position: Vector2, destination: Waypoint) -> PackedV
 		for i in range(1, path.size()):
 			path_distance += path[i - 1].distance_to(path[i])
 		
-		var total_cost := position.distance_to(waypoint.global_position) + path_distance
+		var total_cost := pos.distance_to(waypoint.global_position) + path_distance
 		
 		if total_cost < lowest_cost:
 			lowest_cost = total_cost
 			best_path = path
-			print(waypoint)
-			print(best_path)
 	
 	print(best_path)
 	return best_path
@@ -97,3 +98,16 @@ func get_waypoint_path(start: Waypoint, destination: Waypoint) -> PackedVector2A
 		return PackedVector2Array()
 	
 	return astar.get_point_path(start_id, destination_id)
+
+func has_clear_path(start: Vector2, destination: Vector2) -> bool:
+	var space_state = get_world_2d().direct_space_state
+	var query = PhysicsRayQueryParameters2D.create(
+		start,
+		destination
+	)
+	query.collision_mask = 1 << 3
+	
+	var result = space_state.intersect_ray(query)
+	
+	print(result.is_empty())
+	return result.is_empty()
