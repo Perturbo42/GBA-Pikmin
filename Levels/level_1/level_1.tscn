@@ -83,6 +83,10 @@ tile_set = ExtResource("2_714wa")
 [node name="Default Spawn" type="Marker2D" parent="Spawns" unique_id=2102252769]
 position = Vector2(0, -128)
 
+[node name="TreasureSpawner0" parent="Spawns" unique_id=1242864228 instance=ExtResource("8_g75eo")]
+position = Vector2(632, 280)
+treasure_definition = ExtResource("9_fsnod")
+
 [node name="Bulborb Spawner" parent="Spawns" unique_id=1175820141 instance=ExtResource("3_4rsnp")]
 position = Vector2(480, -40)
 enemy_definition = ExtResource("4_vxhsm")
@@ -98,10 +102,6 @@ enemy_definition = SubResource("Resource_mwwos")
 [node name="PelletPosy Spawner4" parent="Spawns" unique_id=1041584633 instance=ExtResource("3_4rsnp")]
 position = Vector2(736, 208)
 enemy_definition = SubResource("Resource_5jl35")
-
-[node name="Treasure Spawner" parent="Spawns" unique_id=1242864228 instance=ExtResource("8_g75eo")]
-position = Vector2(632, 280)
-treasure_definition = ExtResource("9_fsnod")
 
 [node name="PelletPosy Spawner" parent="Spawns" unique_id=879868799 instance=ExtResource("3_4rsnp")]
 position = Vector2(240, 96)

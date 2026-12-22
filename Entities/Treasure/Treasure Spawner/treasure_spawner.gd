@@ -3,7 +3,6 @@ class_name TreasureSpawner extends Marker2D
 @export var treasure_definition: TreasureDefinition
 
 var treasure_scene: PackedScene
-var has_spawned_once: bool = false
 
 func _ready() -> void:
 	if treasure_definition == null:
@@ -19,4 +18,6 @@ func _ready() -> void:
 
 
 func _deferred_spawn():
-	SpawnHandler.spawn_treasure(treasure_scene, global_position)
+	var ID = treasure_definition.treasure_id
+	if !GameState.treasures_collected_array[ID]:
+		SpawnHandler.spawn_treasure(treasure_scene, global_position)

@@ -73,7 +73,6 @@ func get_best_waypoint_path(pos: Vector2, destination: Waypoint) -> PackedVector
 			lowest_cost = total_cost
 			best_path = path
 	
-	print(best_path)
 	return best_path
 
 func build_astar() -> void:
@@ -109,5 +108,4 @@ func has_clear_path(start: Vector2, destination: Vector2) -> bool:
 	
 	var result = space_state.intersect_ray(query)
 	
-	print(result.is_empty())
 	return result.is_empty()

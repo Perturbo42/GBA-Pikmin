@@ -49,6 +49,6 @@ func update_pikmin_count(r: int, y: int, b: int):
 
 func update_treasures_collected(treasure_num: int):
 	if treasure_num < treasures_collected_array.size():
-		treasures_collected_array[treasure_num] = 1
+		treasures_collected_array[treasure_num] = true
 	else:
 		push_error("GameState: Treasure number not recognized at " + str(treasure_num))
