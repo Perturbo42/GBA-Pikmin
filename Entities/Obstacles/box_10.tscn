@@ -23,6 +23,7 @@ group = NodePath("Group")
 area = NodePath("Area2D")
 weight = 10
 speed = 150.0
+level_id = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1440635196]
 texture_filter = 1

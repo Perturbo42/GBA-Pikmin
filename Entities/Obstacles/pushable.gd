@@ -8,6 +8,8 @@ class_name Pushable extends CharacterBody2D
 @export_group("Internal Properties")
 @export var weight: int
 @export var speed: float
+@export var level_id: int
+@export var obstacle_id: int
 
 var moving: bool = false
 var targ_pos: Vector2
@@ -39,3 +41,8 @@ func stop_moving():
 	area.detectable = false
 	PikminRegistry.remove_all_from_group(group)
 	area.clean_dict()
+	GameState.update_obastacle_cleared(obstacle_id, level_id)
+
+func cleared():
+	area.detectable = false
+	global_position = targ_pos

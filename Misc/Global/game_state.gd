@@ -12,12 +12,14 @@ var red_pikmin_count: int = 0
 var yellow_pikmin_count: int = 0
 var blue_pikmin_count: int = 0
 var treasures_collected_array: Array[bool] = [0]
+var level1_obstacles_array: Array[bool] = [0]
 
 const DEFAULTS: Dictionary = {
 	"red_pikmin_count" = 0,
 	"yellow_pikmin_count" = 0,
 	"blue_pikmin_count" = 0,
-	"treasures_collected_array" = [0]
+	"treasures_collected_array" = [0],
+	"level1_obstacles_array" = [0]
 }
 
 func reset():
@@ -25,6 +27,7 @@ func reset():
 	yellow_pikmin_count = DEFAULTS["yellow_pikmin_count"]
 	blue_pikmin_count = DEFAULTS["blue_pikmin_count"]
 	treasures_collected_array = DEFAULTS["treasures_collected_array"]
+	level1_obstacles_array = DEFAULTS["level1_obstacles_array"]
 
 func to_dict() -> Dictionary:
 	return{
@@ -33,6 +36,7 @@ func to_dict() -> Dictionary:
 		"yellow_pikmin_count": yellow_pikmin_count,
 		"blue_pikmin_count": blue_pikmin_count,
 		"treasures_collected_array": treasures_collected_array,
+		"level1_obstacles_array": level1_obstacles_array,
 		"timestamp": Time.get_datetime_string_from_system()
 	}
 
@@ -41,6 +45,7 @@ func from_dict(data: Dictionary):
 	yellow_pikmin_count = data.get("yellow_pikmin_count", DEFAULTS["yellow_pikmin_count"])
 	blue_pikmin_count = data.get("blue_pikmin_count", DEFAULTS["blue_pikmin_count"])
 	treasures_collected_array.assign(data.get("treasures_collected_array", DEFAULTS["treasures_collected_array"]))
+	level1_obstacles_array.assign(data.get("level1_obstacles_array", DEFAULTS["level1_obstacles_array"]))
 
 func update_pikmin_count(r: int, y: int, b: int):
 	red_pikmin_count = r
@@ -52,3 +57,10 @@ func update_treasures_collected(treasure_num: int):
 		treasures_collected_array[treasure_num] = true
 	else:
 		push_error("GameState: Treasure number not recognized at " + str(treasure_num))
+
+func update_obastacle_cleared(obstacle_id: int, level_id: int):
+	if level_id == 1:
+		if obstacle_id < level1_obstacles_array.size():
+			level1_obstacles_array[obstacle_id] = true
+		else:
+			push_error("GameState: Obstacle ID not recognized at " + str(obstacle_id) + " in level " + str(level_id))
