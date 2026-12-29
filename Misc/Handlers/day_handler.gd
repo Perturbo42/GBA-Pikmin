@@ -20,3 +20,4 @@ func _process(delta: float) -> void:
 		timer_active = false
 		end_day.emit(curr_level)
 		time = 0
+		GameState.day_count += 1

@@ -8,6 +8,7 @@ var health: int:
 func take_damage(damage: int):
 	health -= damage
 
+var day_count: int = 1
 var red_pikmin_count: int = 0
 var yellow_pikmin_count: int = 0
 var blue_pikmin_count: int = 0
@@ -15,6 +16,7 @@ var treasures_collected_array: Array[bool] = [0]
 var level1_obstacles_array: Array[bool] = [0]
 
 const DEFAULTS: Dictionary = {
+	"day_count" = 1,
 	"red_pikmin_count" = 0,
 	"yellow_pikmin_count" = 0,
 	"blue_pikmin_count" = 0,
@@ -23,6 +25,7 @@ const DEFAULTS: Dictionary = {
 }
 
 func reset():
+	day_count = DEFAULTS["day_count"]
 	red_pikmin_count = DEFAULTS["red_pikmin_count"]
 	yellow_pikmin_count = DEFAULTS["yellow_pikmin_count"]
 	blue_pikmin_count = DEFAULTS["blue_pikmin_count"]
@@ -32,6 +35,7 @@ func reset():
 func to_dict() -> Dictionary:
 	return{
 		"save_version": 1,
+		"day_count": day_count,
 		"red_pikmin_count": red_pikmin_count,
 		"yellow_pikmin_count": yellow_pikmin_count,
 		"blue_pikmin_count": blue_pikmin_count,
@@ -41,11 +45,15 @@ func to_dict() -> Dictionary:
 	}
 
 func from_dict(data: Dictionary):
+	day_count = data.get("day_count", DEFAULTS["day_count"])
 	red_pikmin_count = data.get("red_pikmin_count", DEFAULTS["red_pikmin_count"])
 	yellow_pikmin_count = data.get("yellow_pikmin_count", DEFAULTS["yellow_pikmin_count"])
 	blue_pikmin_count = data.get("blue_pikmin_count", DEFAULTS["blue_pikmin_count"])
 	treasures_collected_array.assign(data.get("treasures_collected_array", DEFAULTS["treasures_collected_array"]))
 	level1_obstacles_array.assign(data.get("level1_obstacles_array", DEFAULTS["level1_obstacles_array"]))
+
+func update_day_count(d: int):
+	day_count = d
 
 func update_pikmin_count(r: int, y: int, b: int):
 	red_pikmin_count = r

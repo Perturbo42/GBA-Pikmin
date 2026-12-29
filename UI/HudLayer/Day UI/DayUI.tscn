@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b1b15srrq1cu7"]
+
+[ext_resource type="Texture2D" uid="uid://cr5k2rmxeo34f" path="res://UI/HudLayer/Day UI/Day.png" id="1_1nmwj"]
+[ext_resource type="Script" uid="uid://c28shv3npfret" path="res://UI/HudLayer/Day UI/day_ui.gd" id="1_devey"]
+
+[node name="DayUI" type="Control" unique_id=653028329]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_devey")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=475934057]
+layout_mode = 0
+offset_left = 420.0
+offset_right = 464.0
+offset_bottom = 65.0
+theme_override_constants/separation = -2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=257227657]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 16
+text = "Day"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=1720005145]
+layout_mode = 2
+texture = ExtResource("1_1nmwj")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/TextureRect" unique_id=1278209229]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 43.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
