@@ -20,12 +20,14 @@ func load_overworld(level: int):
 	curr_node = start_node
 	
 	level_arr = [level_1, level_2, level_3, level_4]
-	for lvl in level_arr:
-		if lvl.is_active:
-			lvl.visible = true
-		else:
-			lvl.visible = false
-	pass
+	
+	var i = 0
+	while i < level_arr.size():
+		var t = GameState.unlocked_areas_array[i]
+		level_arr[i].is_active = t
+		level_arr[i].visible = t
+		i+=1
+	
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_instance_valid(curr_node):
