@@ -19,7 +19,7 @@ func physics_update(delta: float):
 	
 	velocity_comp.move_to_target(delta, target, 5)
 	
-	if pikmin.global_transform.distance_to(target) >= DISTANCE_FROM_OLIMAR:
+	if pikmin.global_position.distance_to(target) >= DISTANCE_FROM_OLIMAR:
 		timer += delta
 		if timer > time:
 			finished.emit(IDLE)
